@@ -4,7 +4,7 @@
 
   // Menu
   const menu = $('.menu'), nav = $('#nav');
-  const setMenu = open => { nav.classList.toggle('open', open); menu.setAttribute('aria-expanded', open); $('.menu-t').textContent = open ? 'Close' : 'Menu'; };
+  const setMenu = open => { nav.classList.toggle('open', open); menu.setAttribute('aria-expanded', open); document.body.classList.toggle('menu-open', open); $('.menu-t').textContent = open ? 'Close' : 'Menu'; };
   menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
   addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menu.focus(); } });
   nav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
@@ -14,10 +14,14 @@
   const notes = $('.notes');
   notes?.addEventListener('click', () => { const on = notes.getAttribute('aria-pressed') !== 'true'; notes.setAttribute('aria-pressed', on); document.body.classList.toggle('no-notes', !on); });
 
-  // Tilt for the contact card and link cards, mouse only
-  if (matchMedia('(hover:hover)').matches) for (const el of $$('.card3d,.svc>a,.window,.cdc a')) {
-    el.addEventListener('pointermove', e => { if (calm.matches) return; const b = el.getBoundingClientRect(), x = (e.clientX - b.left) / b.width - .5, y = (e.clientY - b.top) / b.height - .5; el.style.setProperty('--ry', `${x * 9}deg`); el.style.setProperty('--rx', `${-y * 7}deg`); });
-    el.addEventListener('pointerleave', () => { el.style.removeProperty('--rx'); el.style.removeProperty('--ry'); });
+  // The business card leans toward the mouse and eases back. Decorative, so mouse only.
+  const card = $('.card3d');
+  if (card && matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    const face = card.firstElementChild, to = [0, 0], at = [0, 0]; let raf = 0;
+    const step = () => { raf = 0; for (const i of [0, 1]) at[i] += (to[i] - at[i]) * .14; face.style.transform = `rotateX(${at[0]}deg) rotateY(${at[1]}deg)`; if (Math.abs(to[0] - at[0]) + Math.abs(to[1] - at[1]) > .02) go(); };
+    const go = () => { raf ||= requestAnimationFrame(step); };
+    card.addEventListener('pointermove', e => { if (calm.matches) return; const b = card.getBoundingClientRect(); to[0] = -((e.clientY - b.top) / b.height - .5) * 8; to[1] = ((e.clientX - b.left) / b.width - .5) * 11; go(); });
+    card.addEventListener('pointerleave', () => { to[0] = to[1] = 0; go(); });
   }
 
   // Packaging comparison
