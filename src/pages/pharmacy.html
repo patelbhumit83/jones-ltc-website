@@ -1,25 +1,27 @@
 <!-- title: Pharmacy for patients, caregivers and providers | Jones LTC Pharmacy
 description: How patients, caregivers and healthcare providers can reach Jones LTC Pharmacy about prescriptions, transfers and medication questions. -->
 <section class="hero"><div class="wrap split">
-  <div><h1>How can we help today?</h1><p class="lead">Our online request forms are not open yet. Please call and our team will help you directly.</p><div class="actions">{{phonebtn}}</div><p>Hours: {{tbc:to be confirmed}}</p></div>
+  <div><h1>How can we help today?</h1><p class="lead">Drop off a prescription photo, move a prescription to us, or ask a pharmacist a question.</p><div class="actions"><a class="btn" href="pharmacy.html#upload">Drop your prescription here</a><a class="btn ghost" href="tel:+14343484987">Call (434) 348-4987</a></div><p>Open {{hours}}. Phone lines remain open after hours.</p></div>
   <div class="stage" data-scene="bottle" role="img" aria-label="Illustration: an amber prescription bottle with a white cap"></div></div></section>
 <section class="band"><div class="wrap windows">
-  <a class="window" href="pharmacy.html#patients"><h2>Patients</h2><p>Prescriptions, transfers, medication questions and vaccinations.</p><span>Go to patient help</span></a>
-  <a class="window dark" href="pharmacy.html#providers"><h2>Caregivers and providers</h2><p>For authorized caregivers, nurses, prescribers and facility staff.</p><span>Go to provider help</span></a>
+  <a class="window" href="pharmacy.html#patients"><h2>Patients</h2><p>Prescriptions, transfers, medication questions and vaccinations.</p><span>Go to patient help{{arrow}}</span></a>
+  <a class="window dark" href="pharmacy.html#providers"><h2>Caregivers and providers</h2><p>For authorized caregivers, nurses, prescribers and facility staff.</p><span>Go to provider help{{arrow}}</span></a>
 </div></section>
 <section class="band sage" id="patients"><div class="wrap"><h2>For patients</h2>
-  <div class="req">
-    <article id="upload"><p class="state">Online form not open yet</p><h3>Upload a prescription photo</h3><p>Once open, you will take or choose a photo, check the preview and tell us whether you prefer pickup or delivery. Our team will call you with an update.</p><p class="now"><strong>For now:</strong> call {{phone}}. Please do not email or text prescription photos.</p></article>
-    <article id="transfer"><p class="state">Online form not open yet</p><h3>Transfer a prescription</h3><p>We contact your current pharmacy, check whether the prescription can be transferred and let you know. Have your pharmacy’s name and your medication names ready.</p><p class="now"><strong>For now:</strong> call {{phone}} to start a transfer.</p></article>
-    <article id="ask"><p class="state">Online form not open yet</p><h3>Ask a pharmacist</h3><p>Talk with a pharmacist about your medication, how to organize it, or its cost. Response times may vary.</p><p class="now"><strong>For now:</strong> call {{phone}}. Not for urgent medical concerns. For a medical emergency, call 911.</p></article>
-    <article><h3>Need vaccinations?</h3><p>See how to ask about a vaccine for yourself, and find current CDC information.</p><p class="now"><a href="vaccination.html#patient-vaccines">Go to patient vaccination</a></p></article>
-  </div>
-  <div class="note"><h3>Before you send or bring a prescription</h3><p>Please keep your original paper prescription. Our pharmacist will let you know when and how it must be provided. Medication cannot be released unless we have a legally valid prescription and complete all required checks. Pickup and delivery are subject to confirmation and eligibility.</p></div>
+  <div class="tabs"><div class="tablist" role="tablist" aria-label="Patient forms">
+    <button type="button" role="tab" id="tab-upload" aria-controls="upload">Drop your prescription here</button><button type="button" role="tab" id="tab-transfer" aria-controls="transfer">Transfer your prescription</button><button type="button" role="tab" id="tab-ask" aria-controls="ask">Ask a pharmacist</button></div>
+  <div class="panel" role="tabpanel" id="upload" aria-labelledby="tab-upload">{{form:upload}}
+    <div class="note"><h3>After you submit</h3><p>Once you submit this form, our pharmacy team will call you and provide an update on your prescription. Please keep the original physical paper prescription that you uploaded. At pickup, bring the original paper prescription to the pharmacy, or have it ready for our delivery team at the time of delivery. Our pharmacist must verify the original prescription and fulfill applicable state board requirements before dispensing. Uploading a photo does not by itself authorize dispensing.</p></div></div>
+  <div class="panel" role="tabpanel" id="transfer" aria-labelledby="tab-transfer">{{form:transfer}}
+    <div class="note"><h3>What happens next</h3><p>We contact your current pharmacy, check whether the prescription can be transferred and call you with an update.</p></div></div>
+  <div class="panel" role="tabpanel" id="ask" aria-labelledby="tab-ask">{{form:ask}}
+    <div class="note"><h3>Not for urgent medical concerns</h3><p>A pharmacist reviews your question and calls you. Response times may vary. For a medical emergency, call 911.</p></div></div></div>
+  <p class="also">Looking for a vaccine? <a href="vaccination.html#patient-vaccines">Open the vaccination request form</a>.</p>
 </div></section>
 <section class="band" id="providers"><div class="wrap"><h2>For caregivers and providers</h2><p class="lead">Online access for professionals will open only after identity and authority checks are in place.</p>
   <div class="req">
-    <article><p class="state">Online form not open yet</p><h3>Send a prescription or order</h3><p>Every order is checked by a pharmacist for identity, authority, origin and prescriber details. A photo or upload is a request, and does not automatically count as a valid prescription.</p><p class="now"><strong>For now:</strong> call {{phone}} to ask how to send an order.</p></article>
-    <article><p class="state">Online form not open yet</p><h3>Ask about a patient</h3><p>A pharmacist can talk with authorized care staff about a patient’s medication. This is not an emergency channel.</p><p class="now"><strong>For now:</strong> call {{phone}}. Do not send patient details by email.</p></article>
+    <article><h3>Send a prescription or order</h3><p class="state">Online form not open yet</p><p>Every order is checked by a pharmacist for identity, authority, origin and prescriber details. A photo or upload is a request, and does not automatically count as a valid prescription.</p><p class="now"><strong>For now:</strong> call {{phone}} to ask how to send an order.</p></article>
+    <article><h3>Ask about a patient</h3><p class="state">Online form not open yet</p><p>A pharmacist can talk with authorized care staff about a patient’s medication. This is not an emergency channel.</p><p class="now"><strong>For now:</strong> call {{phone}}. Do not send patient details by email.</p></article>
     <article><h3>Physicians and clinics</h3><p>Read about nonsterile compounding, consulting support and collaborative practice.</p><p class="now"><a href="services.html#physicians">See physician partnerships</a></p></article>
     <article><h3>Want to partner?</h3><p>Send a business inquiry about pharmacy services for your facility or practice. No patient information, please.</p><p class="now"><a href="partnership.html#contact">Go to the business inquiry form</a></p></article>
   </div></div></section>

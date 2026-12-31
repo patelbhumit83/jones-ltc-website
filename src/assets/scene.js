@@ -3,7 +3,7 @@ import * as T from './three.module.min.js';
 const calm = matchMedia('(prefers-reduced-motion:reduce)');
 const std = (color, o = {}) => new T.MeshStandardMaterial({ color, roughness: .5, ...o });
 const clear = (color, opacity, o = {}) => new T.MeshPhysicalMaterial({ color, transparent: true, opacity, roughness: .08, clearcoat: 1, envMapIntensity: 1.6, depthWrite: false, ...o });
-const M = {
+const M = { /* one material set for every model */
   white: std('#ffffff'), card: std('#f7faf5', { roughness: .8 }), green: std('#2f6b3c'), forest: std('#123f2b', { roughness: .45 }), sage: std('#a9c4a4'), cream: std('#f2ead2'), amber: std('#e08a1e'),
   foil: std('#d5dcd6', { metalness: .85, roughness: .35 }), film: clear('#e6f3ea', .3, { side: T.DoubleSide }), dome: clear('#ffffff', .3), plastic: clear('#d8690a', .7, { side: T.DoubleSide }), glass: clear('#eafff3', .26, { side: T.DoubleSide }), liquid: clear('#cfeedd', .55),
 };
@@ -11,7 +11,7 @@ const add = (g, geo, mat, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) => { cons
 const slab = (w, h, d, r = .08) => { const s = new T.Shape(), x = -w / 2, y = -h / 2; s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h); s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); const g = new T.ExtrudeGeometry(s, { depth: d, bevelEnabled: false, curveSegments: 6 }); g.translate(0, 0, -d / 2); return g; };
 const text = (w, h, draw, scale = 256) => { const c = document.createElement('canvas'); c.width = w * scale; c.height = h * scale; const x = c.getContext('2d'); x.scale(scale, scale);
   const fill = x.fillText.bind(x); x.fillText = (s, a, b) => { x.save(); x.translate(a, b); x.scale(.01, .01); x.font = big; fill(s, 0, 0); x.restore(); };
-  let big; Object.defineProperty(x, 'size', { set: v => big = `700 ${v * 100}px Figtree,system-ui,sans-serif` }); draw(x); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return new T.MeshStandardMaterial({ map: t, transparent: true, roughness: .75 }); };
+  let big; Object.defineProperty(x, 'size', { set: v => big = `700 ${v * 100}px Besley,Georgia,serif` }); draw(x); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return new T.MeshStandardMaterial({ map: t, transparent: true, roughness: .75 }); };
 const capsule = new T.CapsuleGeometry(.075, .15, 6, 14), tablet = new T.CylinderGeometry(.115, .115, .06, 24);
 const pill = (g, i, x, y, z, s = 1) => { const m = i % 3 === 0 ? add(g, capsule, i % 2 ? M.amber : M.green, x, y, z, 0, 0, .8 + i) : add(g, tablet, [M.white, M.cream, M.sage][i % 3], x, y, z, Math.PI / 2 - .3, i, 0); m.scale.setScalar(s); return m; };
 
@@ -34,7 +34,7 @@ const build = {
   },
   blister() {
     const g = new T.Group(); add(g, slab(2.5, 3.5, .05, .12), M.card);
-    add(g, new T.PlaneGeometry(2.5, 3.5), text(2.5, 3.5, x => { x.fillStyle = '#123f2b'; x.fillRect(.0, .0, 2.5, .42); x.fillStyle = '#fff'; x.size = .17; x.textAlign = 'center'; ['Morn', 'Noon', 'Eve', 'Bed'].forEach((t, i) => x.fillText(t, .68 + i * .49, .27)); x.fillStyle = '#123f2b'; x.size = .15; ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].forEach((t, i) => x.fillText(t, .24, .72 + i * .42)); }), 0, 0, .027);
+    add(g, new T.PlaneGeometry(2.5, 3.5), text(2.5, 3.5, x => { x.fillStyle = '#123f2b'; x.fillRect(.0, .0, 2.5, .42); x.fillStyle = '#fff'; x.size = .135; x.textAlign = 'center'; ['Morn', 'Noon', 'Eve', 'Bed'].forEach((t, i) => x.fillText(t, .68 + i * .49, .27)); x.fillStyle = '#123f2b'; x.size = .13; ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].forEach((t, i) => x.fillText(t, .24, .72 + i * .42)); }), 0, 0, .027);
     const dome = new T.SphereGeometry(.185, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), hole = new T.CircleGeometry(.185, 28);
     for (let r = 0; r < 7; r++) for (let c = 0; c < 4; c++) {
       const x = -.57 + c * .49, y = 1.08 - r * .42, used = r < 1 || (r === 1 && c < 2);
@@ -90,7 +90,7 @@ function stage(el) {
   const scene = new T.Scene(); scene.environment = studio(renderer);
   const sun = new T.DirectionalLight('#fff8ea', 2.4); sun.position.set(-3, 5, 5); scene.add(sun);
   const cam = new T.PerspectiveCamera(28, 1, .1, 60), pivot = new T.Group(); scene.add(pivot);
-  let model, size, yaw = 0, goal = 0, px = 0, py = 0, on = false, raf = 0, drag = null, t0 = 0;
+  let model, size, tx = 0, yaw = 0, goal = 0, px = 0, on = false, raf = 0, drag = null;
   const load = () => {
     if (model) { pivot.remove(model); dispose(model); }
     const k = el.dataset.scene; model = build[k](); const box = new T.Box3().setFromObject(model); size = box.getSize(new T.Vector3()); model.position.sub(box.getCenter(new T.Vector3())); pivot.add(model);
@@ -100,10 +100,10 @@ function stage(el) {
     const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return; renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(w, h, false);
     cam.aspect = w / h; const half = Math.tan(cam.fov * Math.PI / 360), wide = Math.max(size.x, size.z * .8) * 1.06; cam.position.z = Math.max(size.y * 1.16 / 2 / half, wide * 1.1 / 2 / half / cam.aspect) + size.z / 2 + .2; cam.updateProjectionMatrix(); wake();
   };
-  const frame = t => {
+  const frame = () => {
     raf = 0; if (!on) return; const [bx, by] = pivot.userData.p, idle = calm.matches ? 0 : 1;
-    yaw += (goal - yaw) * (idle ? .08 : 1); pivot.rotation.y = by + yaw + (drag ? 0 : idle * (Math.sin((t - t0) / 2600) * .16 + px * .25)); pivot.rotation.x = bx + idle * py * .12; pivot.position.y = idle * Math.sin(t / 1500) * .035;
-    renderer.render(scene, cam); if (idle || Math.abs(goal - yaw) > .001) raf = requestAnimationFrame(frame);
+    yaw += (goal - yaw) * (idle ? .1 : 1); px += (tx - px) * .1; pivot.rotation.y = by + yaw + (drag ? 0 : idle * px * .5); pivot.rotation.x = bx;
+    renderer.render(scene, cam); if (Math.abs(goal - yaw) + Math.abs(tx - px) > .001) raf = requestAnimationFrame(frame);
   };
   const wake = () => { if (!raf && on) raf = requestAnimationFrame(frame); };
   el.addEventListener('scene', load); el.addEventListener('turn', e => { goal += e.detail * Math.PI / 4; wake(); });
@@ -111,10 +111,10 @@ function stage(el) {
     el.addEventListener('pointerdown', e => { drag = { x: e.clientX, g: goal }; el.setPointerCapture(e.pointerId); });
     el.addEventListener('pointermove', e => { if (drag) { goal = drag.g + (e.clientX - drag.x) * .011; wake(); } });
     for (const n of ['pointerup', 'pointercancel']) el.addEventListener(n, () => drag = null);
-  } else el.closest('section').addEventListener('pointermove', e => { px = e.clientX / innerWidth - .5; py = e.clientY / innerHeight - .5; });
+  } else el.closest('section').addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && !calm.matches) { tx = e.clientX / innerWidth - .5; wake(); } });
   new ResizeObserver(fit).observe(el);
-  new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) { t0 ||= performance.now(); wake(); } }).observe(el);
-  calm.addEventListener('change', wake); document.fonts?.ready.then(load); load();
+  new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) { wake(); } }).observe(el);
+  calm.addEventListener('change', wake); Promise.resolve(document.fonts?.load('700 40px Besley')).then(load, load);
 }
 // Start each stage the first time it nears the screen
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); stage(e.target); } }), { rootMargin: '300px' });
